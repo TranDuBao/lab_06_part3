@@ -32,7 +32,10 @@ app.use('/suppliers', supplierRoutes);
 app.use('/products', productRoutes);
 
 // DB connect
-mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/express_crud_app')
+mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/shop_db', {
+  useNewUrlParser: true,
+  useUnifiedTopology: true
+})
   .then(() => console.log('MongoDB connected'))
   .catch(err => console.log(err));
 
